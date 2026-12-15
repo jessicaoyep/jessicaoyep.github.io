@@ -1,0 +1,22 @@
+---
+const contacts = [
+  { href: "jessicaoyep@gmail.com", label: "Email" },
+  { href: "www.linkedin.com/in/jessica-yep/", label: "LinkedIn" },
+];
+---
+
+<div>
+  <h3>Connect with Me!</h3>
+  <ul>
+    {
+      contacts.map(({ href, label }) => (
+        <li>
+          <p>{label}: </p>
+          <a href={href}>
+            {href}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</div>

@@ -1,4 +1,4 @@
-# Jessica Oyep's Portfolio
+# Jessica Yep's Portfolio
 
 Astro site deployed to GitHub Pages at <https://jessicaoyep.github.io/>.
 

@@ -1,10 +1,15 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import ProjectCard from "../components/ProjectCard.astro";
+import { getProjects } from "../data/projects.ts";
+
+const designProjects = await getProjects("design");
 ---
 
 <BaseLayout
-  title="Graphic Designs | Jessica Oyep"
-  description="TODO: add a graphic designs page description."
+  title="Graphic Designs | Jessica Yep"
+  description="Showcases Jessica's Digital Design Projects"
 >
   <h1>Graphic Designs</h1>
+  {designProjects.map((p) => <ProjectCard project={p} />) }
 </BaseLayout>

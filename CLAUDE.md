@@ -180,7 +180,6 @@ Work through these one at a time and stop for review after each:
 
 ## Open questions (resolve as we go)
 
-- [ ] Fill in the GitHub username in the repo name and URL
 - [ ] Final image approach
 - [ ] Design tokens from mockups
 - [ ] Content for Home and About pages

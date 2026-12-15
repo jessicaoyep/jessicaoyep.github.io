@@ -1,0 +1,27 @@
+---
+// src/components/ProjectCard.astro
+import type { Project } from '../data/projects';
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+---
+
+<article class="card">
+  {project.image
+    ? <img src={project.image} alt={project.title} />
+    : <div class="placeholder" aria-hidden="true"></div>}
+  <h3>{project.title}</h3>
+  <p>{project.description}</p>
+  <p class="date">{project.date}</p>
+  <ul class="stack">
+    {project.techStack.map((tech) => <li>{tech}</li>)}
+  </ul>
+  {project.links.map((link) => <a href={link.url}>{link.label}</a>)}
+</article>
+
+<style>
+  .card { padding: var(--space-4); }
+</style>
