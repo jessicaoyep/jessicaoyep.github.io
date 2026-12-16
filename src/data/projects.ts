@@ -9,6 +9,7 @@
  * Requires: npm install csv-parse
  */
 import { parse } from 'csv-parse/sync';
+import { resolveImage } from './images';
 
 // ---------- Types (the contract with the rest of the site) ----------
 
@@ -27,7 +28,8 @@ export type Project = {
   sortDate: Date | null; // parsed from `date`, used only for ordering
   techStack: string[]; // [] if empty
   links: ProjectLink[]; // only non-empty, valid links
-  image: string | null; // raw value from the sheet for now; null shows the placeholder
+  image: string | null; // local site path like "/project-images/abc.jpg"; null shows the placeholder
+  // (parseProjects returns the raw sheet value here; getProjects swaps in the local path)
 };
 
 // ---------- Config ----------
@@ -61,6 +63,8 @@ const LINK_LABELS: Record<string, string> = {
   'youtube.com': 'YouTube',
   'youtu.be': 'YouTube',
   'figma.com': 'Figma',
+  'behance.net': 'Behance',
+  'dribbble.com': 'Dribbble',
   'linkedin.com': 'LinkedIn',
 };
 
@@ -222,7 +226,17 @@ async function fetchProjects(): Promise<Project[]> {
 
   // Throwing here fails the build, so a Google problem can never replace
   // the live site with an empty one. The last good deploy stays up.
-  return parseProjects(text);
+  const projects = parseProjects(text);
+
+  // Download each project's image into the site (see images.ts). A failed image
+  // becomes null (placeholder) and never fails the build.
+  await Promise.all(
+    projects.map(async (project) => {
+      project.image = await resolveImage(project.image, project.title);
+    }),
+  );
+
+  return projects;
 }
 
 // One fetch per build, shared by every page that asks for projects.

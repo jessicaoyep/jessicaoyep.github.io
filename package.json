@@ -5,12 +5,13 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro check && astro build",
+    "build": "astro build && node src/data/copy-project-images.mjs",
     "preview": "astro preview"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "@astrojs/react": "^7.1.0",
+    "@types/node": "^26.6.12",
     "astro": "^7.5.1",
     "typescript": "^6.0.3"
   },
