@@ -1,0 +1,7 @@
+/* ---------- Home layout ---------- */
+.home {
+  display: grid;
+  place-items: center;
+  padding: clamp(1.5rem, 5vw, 3.5rem) 1rem;
+  min-height: calc(100vh - 68px);
+}

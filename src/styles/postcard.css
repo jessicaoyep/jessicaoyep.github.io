@@ -1,0 +1,96 @@
+
+
+/* ---------- Postcard ---------- */
+.postcard {
+  position: relative;
+  width: min(620px, 100%);
+  aspect-ratio: 1.3 / 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: var(--cream);
+  border-radius: 28px 20px 32px 24px / 24px 30px 22px 28px; /* slightly uneven, hand-cut feel */
+  box-shadow: 0 6px 0 rgba(9, 21, 64, 0.08);
+  padding: clamp(0.75rem, 3vw, 2rem);
+}
+
+.postcard__left {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.postcard__flowers {
+  width: 52%;
+  height: auto;
+}
+
+.postcard__title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.75rem, 5vw, 3.25rem);
+  line-height: 1;
+  margin: 0 0 0.5rem;
+  text-align: center;
+  align-self: center;
+  color: #000;
+}
+
+.postcard__right {
+  position: relative;
+  border-left: 5px solid var(--olive);
+  border-radius: 3px;
+  padding-left: clamp(0.75rem, 3vw, 2rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: clamp(0.4rem, 1.5vw, 1rem);
+}
+
+.postcard__stamp {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 17%;
+  aspect-ratio: 0.85 / 1;
+  background: #243a5e;
+  border-radius: 3px;
+  transform: rotate(-2deg);
+}
+
+.postcard__line {
+  margin: 0;
+  min-height: 2.2em;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 0.15em;
+  font-size: clamp(0.8rem, 1.9vw, 1.2rem);
+  color: #000;
+  border-bottom: 5px solid var(--olive);
+  border-radius: 3px;
+}
+
+/* tiny tilts so the lines feel hand-drawn */
+.postcard__line:nth-child(1) { transform: rotate(-0.4deg); }
+.postcard__line:nth-child(2) { transform: rotate(0.3deg); }
+.postcard__line:nth-child(3) { transform: rotate(-0.2deg); }
+.postcard__line:nth-child(4) { transform: rotate(0.3deg); }
+
+/* ---------- Small screens ---------- */
+@media (max-width: 640px) {
+  .navbar a { font-size: 1.15rem; }
+  .navbar__links { gap: 1rem; }
+
+  .postcard {
+    aspect-ratio: auto;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+  .postcard__right {
+    border-left: 0;
+    border-top: 5px solid var(--olive);
+    padding: 3.5rem 0 0;
+  }
+  .postcard__stamp { top: 1rem; width: 20%; }
+}

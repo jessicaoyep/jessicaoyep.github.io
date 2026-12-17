@@ -1,0 +1,46 @@
+---
+import "../styles/global.css";
+import "../styles/postcard.css";
+const petalAngles = [0, 72, 144, 216, 288];
+
+const flowers = [
+  { cx: 70, cy: 60, r: 38 },
+  { cx: 135, cy: 110, r: 30 },
+  { cx: 50, cy: 150, r: 24 },
+];
+---
+
+<svg
+  class="postcard__flowers"
+  viewBox="0 0 200 240"
+  role="img"
+  aria-label="Bouquet of pink flowers"
+>
+  <!-- stems -->
+  <path d="M95 215 C95 170 110 140 125 100" stroke="#9db39a" stroke-width="7" fill="none" stroke-linecap="round" />
+  <path d="M95 215 C85 180 60 160 50 140" stroke="#9db39a" stroke-width="7" fill="none" stroke-linecap="round" />
+  <path d="M95 215 C100 190 130 180 150 160" stroke="#6b7343" stroke-width="6" fill="none" stroke-linecap="round" />
+
+  <!-- leaves -->
+  <ellipse cx="45" cy="105" rx="30" ry="12" fill="#6b7343" transform="rotate(35 45 105)" />
+  <ellipse cx="165" cy="60" rx="28" ry="11" fill="#9db39a" transform="rotate(-40 165 60)" />
+  <ellipse cx="140" cy="165" rx="26" ry="10" fill="#6b7343" transform="rotate(-15 140 165)" />
+  <ellipse cx="85" cy="195" rx="20" ry="9" fill="#6b7343" transform="rotate(20 85 195)" />
+
+  <!-- blooms -->
+  {flowers.map(({ cx, cy, r }) => (
+    <g transform={`translate(${cx} ${cy})`}>
+      {petalAngles.map((deg) => (
+        <ellipse
+          cx="0"
+          cy={-r * 0.6}
+          rx={r * 0.5}
+          ry={r * 0.65}
+          fill="#dd9a90"
+          transform={`rotate(${deg})`}
+        />
+      ))}
+      <circle r={r * 0.2} fill="#243a5e" />
+    </g>
+  ))}
+</svg>

@@ -1,4 +1,6 @@
 ---
+import "../styles/global.css";
+import "../styles/nav.css";
 const links = [
   { href: "/", label: "Home" },
   { href: "/about", label: "About" },
@@ -7,8 +9,8 @@ const links = [
 ];
 ---
 
-<nav aria-label="Main navigation">
-  <ul>
+<nav class="navbar" aria-label="Main navigation">
+  <ul class="navbar__links">
     {
       links.map(({ href, label }) => (
         <li>

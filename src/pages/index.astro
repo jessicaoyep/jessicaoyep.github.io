@@ -1,7 +1,13 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import Postcard from "../components/Postcard.astro";
+import "../styles/global.css";
+import "../styles/index.css";
+
 ---
 
 <BaseLayout title="Home | Jessica Yep" description="Home Page of Jessica Yep's Personal Portfolio Website">
-  <h1>Home</h1>
+  <div class="home">
+  <Postcard />
+  </div>
 </BaseLayout>

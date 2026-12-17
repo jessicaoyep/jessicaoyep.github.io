@@ -1,0 +1,32 @@
+
+/* ---------- Navbar ---------- */
+.navbar {
+  background: var(--navy);
+  padding: 1rem 1.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.navbar a {
+  color: var(--off-white);
+  font-family: var(--font-secondary);
+  font-size: 1.6rem;
+  text-decoration: none;
+  letter-spacing: 0.02em;
+  transition: color 0.2s ease;
+}
+
+.navbar a:hover,
+.navbar a:focus-visible,
+.navbar a[aria-current="page"] {
+  color: var(--sage);
+}
+
+.navbar__links {
+  display: flex;
+  gap: clamp(1.25rem, 4vw, 3.5rem);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}

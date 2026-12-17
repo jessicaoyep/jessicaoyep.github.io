@@ -1,0 +1,37 @@
+@import url("https://fonts.googleapis.com/css2?family=BJ+Cree&family=Yuyu&display=swap");
+
+:root {
+  --navy: #091540;
+  --rose: #cb807d;
+  --olive: #6b7343;
+  --teal: #3d7068;
+  --sage: #9ac4b1; /* background color as it appears in the mockup */
+  --off-white: #f7f7f2;
+  --cream: #f6ead5;
+
+  --font-display: "Yuyu", cursive;
+  --font-secondary: "BJ Cree", sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  background: var(--sage);
+  color: var(--navy);
+  font-family: var(--font-secondary);
+}
+
+img{
+  max-width: 30rem;
+  max-height: 30rem;
+}

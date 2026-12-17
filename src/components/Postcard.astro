@@ -1,0 +1,25 @@
+---
+import Bouquet from "./Bouquet.astro";
+import "../styles/global.css";
+import "../styles/postcard.css";
+
+interface Props {
+  name?: string;
+  lines?: string[];
+}
+
+const { name = "Jessica's Portfolio", lines = ["2nd Year Computer Science at UCLA", "interested in education + entertainment industries"] } =
+  Astro.props;
+---
+
+<section class="postcard" aria-label="Portfolio introduction">
+  <div class="postcard__left">
+    <Bouquet />
+    <h1 class="postcard__title">{name}</h1>
+  </div>
+
+  <div class="postcard__right">
+    <div class="postcard__stamp" aria-hidden="true"></div>
+    {lines.map((text) => <p class="postcard__line">{text}</p>)}
+  </div>
+</section>
