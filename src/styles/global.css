@@ -3,6 +3,7 @@
 :root {
   --navy: #091540;
   --rose: #cb807d;
+  --light-rose: #d3b4b3;
   --olive: #6b7343;
   --teal: #3d7068;
   --sage: #9ac4b1; /* background color as it appears in the mockup */
@@ -28,10 +29,19 @@ body {
 body {
   background: var(--sage);
   color: var(--navy);
+}
+
+p{
   font-family: var(--font-secondary);
 }
 
 img{
   max-width: 30rem;
   max-height: 30rem;
+}
+
+.page-title{
+  justify-content: center;
+  display: grid;
+  font-family: var(--font-display);
 }

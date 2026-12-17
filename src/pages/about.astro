@@ -1,8 +1,39 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import AboutCard from "../components/AboutCard.astro";
+import PageTitle from "../components/PageTitle.astro";
 import "../styles/global.css";
+import "../styles/about.css";
+
+
+const cards = [
+  {
+    title: "How it started",
+    frame: "/images/sparkle-box.png",
+    text: [
+      "I took on the responsibility of leading a Girls Who Code club without knowing how to code myself.",
+      "Although I did not know how to code, I spent the summer before becoming president of my school's Girls Who Code club learning how to both code and build up a community - I took advantage of free resources such as Codecademy and GWC Summer Programs as well as Canva to learn the technical skills and raise awareness of the club.",
+      "The result: a club of 10 members, 12x the social media following, and an established community for anyone to explore computer science with no pressure or expectations."
+    ],
+  },
+  {
+    title: "How it's going",
+    frame: "/images/bunny-box.png",
+    text: ["Currently, I am a software engineer contributor at the Daily Bruin (UCLA's largest newspaper) as well as the Design Head for Catalyst, a new student-run STEM newsletter.", 
+          "In summer 2026, I was the Systems Engineering AI Intern at a space startup (Sophia Space) where I leveraged Claude Code to create a knowledge base. This covered over 300 documents and allowed engineers to easily query information and create deliverables (slide decks and reports) based on approved knowledge. Guardrails help protect the accuracy of information as people add to the knowledge base with multiple approval gates and checks on AI-generated content."],
+  },
+  {
+    title: "My goals",
+    frame: "/images/flower-box.png",
+    text: ["I am currently interested in software engineering in the education and entertainment fields. Being involved in Girls Who Code in high school and teaching fellow students about programming, as well as helping educate readers of the Daily Bruin and Catalyst has fueled my passion to use tech to educate others so they can be empowered to consider other perspectives, hold their own, and gain the skills to solve difficult problems.",
+            "I look forward to working with people from diverse backgrounds and perspectives that also value the importance of inclusive environments. "]
+  },
+];
 ---
 
-<BaseLayout title="About | Jessica Yep" description="About Page of Jessica Yep's Portfolio detailing her interests, goals, and background.">
-  <h1>About</h1>
+<BaseLayout title="About | Jessica Yep" description="About Jessica Yep">
+  <PageTitle title="About Me!" subtitle="my journey and goals"/>
+  <main class="about-grid">
+    {cards.map((c) => <AboutCard {...c} />)}
+  </main>
 </BaseLayout>

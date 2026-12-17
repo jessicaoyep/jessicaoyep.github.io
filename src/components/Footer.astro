@@ -1,23 +1,21 @@
 ---
 import "../styles/global.css";
+import "../styles/footer.css";
 const contacts = [
-  { href: "jessicaoyep@gmail.com", label: "Email" },
-  { href: "www.linkedin.com/in/jessica-yep/", label: "LinkedIn" },
+  { href: "mailto:jessicaoyep@gmail.com", displayURL: "jessicaoyep@gmail.com", label: "Email" },
+  { href: "https://www.linkedin.com/in/jessica-yep", displayURL:"https://www.linkedin.com/in/jessica-yep", label: "LinkedIn" },
 ];
 ---
 
-<div>
+<div class="footer">
   <h3>Connect with Me!</h3>
-  <ul>
+  <div class="contact">
     {
-      contacts.map(({ href, label }) => (
-        <li>
-          <p>{label}: </p>
-          <a href={href}>
-            {href}
-          </a>
-        </li>
+      contacts.map(({ href, label, displayURL }) => (
+        <p>{label}:  </p>
+        <a href={href} target="_blank" rel="noopener noreferrer">{displayURL}</a>
       ))
     }
-  </ul>
+  </div>
+  <p>portfolio site developed with Astro, TypeScript, CSS, Claude. drawings by me!</p>
 </div>

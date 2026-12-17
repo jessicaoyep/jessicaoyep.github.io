@@ -1,0 +1,28 @@
+
+/* ---------- Navbar ---------- */
+.footer {
+  background: var(--light-rose);
+  padding: 1rem 1.75rem;
+  display: block;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.footer a {
+  color: var(--off-white);
+  font-family: var(--font-secondary);
+  font-size: 1.3rem;
+  text-decoration: none;
+  letter-spacing: 0.02em;
+  transition: color 0.2s ease;
+}
+
+.footer a:hover {
+  color: var(--teal);
+}
+
+.contact{
+  display: flex;
+  align-items: center;
+    justify-content: space-between;
+}

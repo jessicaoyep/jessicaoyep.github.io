@@ -65,8 +65,9 @@
   align-items: flex-end;
   justify-content: center;
   padding-bottom: 0.15em;
-  font-size: clamp(0.8rem, 1.9vw, 1.2rem);
-  color: #000;
+  font-size: clamp(0.8rem, 1.9vw, 1.8rem);
+  color: #000000;
+  font-family: var(--font-display);
   border-bottom: 5px solid var(--olive);
   border-radius: 3px;
 }

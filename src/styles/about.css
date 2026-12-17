@@ -1,0 +1,59 @@
+/*.about-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+  align-items: start;
+  max-width: 2000px;
+  margin: 0 auto;
+  padding: clamp(1.5rem, 5vw, 3.5rem) 1rem;
+}
+*/
+.about-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)); /* three equal columns that fill the width */
+  gap: 0;              /* smaller gap between cards */
+  align-items: start;
+  max-width: 2000px;                                /* wider container = wider cards */
+  margin: 0 auto;
+  padding: 0.2rem;
+}
+
+/* stack on small screens so the cards don't get squeezed */
+@media (max-width: 900px) {
+  .about-grid {
+    grid-template-columns: 1fr;
+    max-width: 520px;
+  }
+}
+
+.about-card {
+  container-type: inline-size; /* lets the text scale with the card's width */
+  aspect-ratio: 4 / 5;         /* minimum shape, grows taller only if the text needs it */
+
+  background-image: var(--frame);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 100% 100%;
+
+  /* percentage padding is relative to the card's width, so it scales with the frame */
+  padding: 40% 28%;
+  color: #000;
+
+}
+
+.about-card__title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 19cqw;
+  line-height: 1;
+  text-transform: uppercase;
+  text-align: center;
+  margin: 0 0 2.5cqw;
+  padding-bottom: 8cqw;
+}
+
+.about-card p {
+  font-size: 8.6cqw;
+  line-height: 1.45;
+  margin: 0 0 2.5cqw;
+}

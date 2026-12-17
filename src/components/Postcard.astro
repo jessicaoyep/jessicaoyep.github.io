@@ -8,18 +8,19 @@ interface Props {
   lines?: string[];
 }
 
-const { name = "Jessica's Portfolio", lines = ["2nd Year Computer Science at UCLA", "interested in education + entertainment industries"] } =
+const { name = ["Jessica's", "Portfolio"], lines = ["2nd Year Computer Science at UCLA", "interested in education + entertainment industries"] } =
   Astro.props;
 ---
 
 <section class="postcard" aria-label="Portfolio introduction">
   <div class="postcard__left">
     <Bouquet />
-    <h1 class="postcard__title">{name}</h1>
+    <h1 class="postcard__title">{name[0]}</h1>
+    <h1 class="postcard__title">{name[1]}</h1>
   </div>
 
   <div class="postcard__right">
     <div class="postcard__stamp" aria-hidden="true"></div>
-    {lines.map((text) => <p class="postcard__line">{text}</p>)}
+    {lines.map((text) => <h4 class="postcard__line">{text}</h4>)}
   </div>
 </section>

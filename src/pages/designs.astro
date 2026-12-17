@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import ProjectCard from "../components/ProjectCard.astro";
+import PageTitle from "../components/PageTitle.astro";
 import "../styles/global.css";
 import "../styles/project_card.css";
 import { getProjects } from "../data/projects.ts";
@@ -12,7 +13,7 @@ const designProjects = await getProjects("design");
   title="Graphic Designs | Jessica Yep"
   description="Showcases Jessica's Digital Design Projects"
 >
-  <h1>Graphic Designs</h1>
+  <PageTitle title="Graphic Designs" subtitle="made with Canva"/>
   <div class="project-grid">
   {designProjects.map((p) => <ProjectCard project={p} />) }
   </div>

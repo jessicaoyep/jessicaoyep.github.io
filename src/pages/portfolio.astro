@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import ProjectCard from "../components/ProjectCard.astro";
+import PageTitle from "../components/PageTitle.astro";
 import "../styles/global.css";
 import "../styles/project_card.css";
 import { getProjects } from "../data/projects.ts";
@@ -12,7 +13,7 @@ const techProjects = await getProjects("tech");
   title="Tech Portfolio | Jessica Yep"
   description="Showcases Jessica's Technical Projects"
 >
-  <h1>Tech Portfolio</h1>
+  <PageTitle title="* * * Tech Portfolio * * *" subtitle="hackathon + class projects"/>
   <div class="project-grid">
   {techProjects.map((p) => <ProjectCard project={p} />) }
   </div>

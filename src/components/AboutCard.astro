@@ -1,0 +1,16 @@
+---
+import "../styles/about.css";
+import "../styles/global.css";
+interface Props {
+  title: string;
+  frame: string; // path to the frame image
+  text: string[]; // one string per paragraph
+}
+
+const { title, frame, text } = Astro.props;
+---
+
+<section class="about-card" style={`--frame: url('${frame}')`}>
+  <h2 class="about-card__title">{title}</h2>
+  {text.map((p) => <p>{p}</p>)}
+</section>
